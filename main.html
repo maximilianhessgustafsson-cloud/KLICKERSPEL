@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klicker</title>
+</head>
+<link rel="gtafik" href="grafik/graphic.css">
+<body>
+
+  <!-- Intro Menu -->
+  <div id="intro-menu">
+    <h1>MY GAME</h1>
+    <p>Press <strong>ENTER</strong> or click to start</p>
+  </div>
+
+ 
+  <div id="game-screen">
+    <!-- Volume Slider (starts completely hidden) -->
+    <div id="volume-control" hidden>
+      <label for="volume-slider">Volume</label>
+      <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.5">
+    </div>
+
+    <h2>Game Started!</h2>
+    <p>Background music is now cycling invisibly.</p>
+  </div>
+
+  <!-- Hidden audio -->
+  <audio id="bg-music"></audio>
+
+  <script>
+    const playlist = ["sky high.mp3", "cloud 9.mp3", "candyland.mp3"];
+    let currentTrack = 0;
+    let gameStarted = false;
+
+    const player = document.getElementById("bg-music");
+    const introMenu = document.getElementById("intro-menu");
+    const volumeControl = document.getElementById("volume-control");
+    const volumeSlider = document.getElementById("volume-slider");
+
+    player.src = playlist[currentTrack];
+    player.volume = volumeSlider.value;
+
+    volumeSlider.addEventListener("input", function() {
+      player.volume = this.value;
+    });
+
+    function startGame() {
+      if (gameStarted) return;
+      gameStarted = true;
+
+      introMenu.style.display = "none";
+      volumeControl.hidden = false;
+      volumeControl.style.display = "flex";
+      player.play();
+    }
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        startGame();
+      }
+    });
+
+    introMenu.addEventListener("click", startGame);
+
+    player.addEventListener("ended", function() {
+      currentTrack = (currentTrack + 1) % playlist.length;
+      player.src = playlist[currentTrack];
+      player.play();
+    });
+  </script>
+
+
+</body>
+</html>
