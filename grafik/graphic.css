@@ -1,40 +1,168 @@
-body {
-    margin: 0;
-    font-family: sans-serif;
+:root {
+    --px: 4px; /* Basenhet i pixlar för stegvisa ramar och skuggor */
+    --wood-outline: #231108;
+    --wood-highlight: #e5b27f;
+    --wood-face: #cc9461;
+    --wood-shade: #b97f4c;
+    --wood-lip: #7e4b25;
+    --text-gold: #ffd447;
+    --text-hover: #fff3a1;
   }
   
-  #intro-menu {
-    position: fixed;
-    inset: 0;
-    background: #0f0f0f;
-    color: white;
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    min-height: 100vh;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    z-index: 999;
-    cursor: pointer;
+    background-color: #1c1d24;
+    color: #ffffff;
+    font-family: 'Press Start 2P', monospace;
   }
   
+  .game-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 310px;
+  }
+  
+  /* Yttre trappstegsformad pixelkontur */
+  .wood-btn {
+    appearance: none;
+    border: none;
+    background-color: var(--wood-outline);
+    padding: var(--px);
+    width: 100%;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.08s steps(2);
+    /* Pixelhörnfaser i två steg */
+    /* clip-path används för att skära ut knappens fyra hörn till en trappstegsformad pixelkonst-form */
+    /* Utför beräkningar i CSS (t.ex. subtraherar pixlar från 100 % bredd/höjd) */
+    clip-path: polygon(
+      calc(var(--px) * 2) 0%,
+      calc(100% - var(--px) * 2) 0%,
+      calc(100% - var(--px) * 2) var(--px),
+      calc(100% - var(--px)) var(--px),
+      calc(100% - var(--px)) calc(var(--px) * 2),
+      100% calc(var(--px) * 2),
+      100% calc(100% - var(--px) * 2),
+      calc(100% - var(--px)) calc(100% - var(--px) * 2),
+      calc(100% - var(--px)) calc(100% - var(--px)),
+      calc(100% - var(--px) * 2) calc(100% - var(--px)),
+      calc(100% - var(--px) * 2) 100%,
+      calc(var(--px) * 2) 100%,
+      calc(var(--px) * 2) calc(100% - var(--px)),
+      var(--px) calc(100% - var(--px)),
+      var(--px) calc(100% - var(--px) * 2),
+      0% calc(100% - var(--px) * 2),
+      0% calc(var(--px) * 2),
+      var(--px) calc(var(--px) * 2),
+      var(--px) var(--px),
+      calc(var(--px) * 2) var(--px)
+    );
+  }
+  
+  
+  .wood-btn__inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 15px 16px 19px;
+    font-family: inherit;
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: yellow;
+    user-select: none;
+  
+    /* Ljusreflex på övre fasad kant + 3D-kant på nedre träplanka */
+    box-shadow:
+      inset 0 var(--px) 0 0 var(--wood-highlight),
+      inset 0 calc(var(--px) * -2) 0 0 var(--wood-lip),
+      inset 0 calc(var(--px) * -3) 0 0 var(--wood-shade);
+  
+    /* Skarp SVG-överlagring med pixelart-träådring */
+    background-color: var(--wood-face);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28' shape-rendering='crispEdges'%3E%3Crect x='8' y='6' width='22' height='2' fill='%23b57946'/%3E%3Crect x='30' y='8' width='14' height='2' fill='%23b57946'/%3E%3Crect x='76' y='5' width='28' height='2' fill='%23b57946'/%3E%3Crect x='14' y='18' width='34' height='2' fill='%23b57946'/%3E%3Crect x='48' y='16' width='12' height='2' fill='%23b57946'/%3E%3Crect x='84' y='19' width='24' height='2' fill='%23b57946'/%3E%3Crect x='62' y='11' width='10' height='2' fill='%23dfa773'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+  
+    /* Inre trappstegsformad clip-path som följer den yttre kanten */
+    clip-path: polygon(
+      var(--px) 0%,
+      calc(100% - var(--px)) 0%,
+      calc(100% - var(--px)) var(--px),
+      100% var(--px),
+      100% calc(100% - var(--px)),
+      calc(100% - var(--px)) calc(100% - var(--px)),
+      calc(100% - var(--px)) 100%,
+      var(--px) 100%,
+      var(--px) calc(100% - var(--px)),
+      0% calc(100% - var(--px)),
+      0% var(--px),
+      var(--px) var(--px)
+    );
+  }
+  
+  /* Förskjut träådringen för varje knapp så att plankorna ser unika ut */
+  .wood-btn:nth-child(2) .wood-btn__inner { background-position: 38px 2px; }
+  .wood-btn:nth-child(3) .wood-btn__inner { background-position: -24px 0px; }
+  .wood-btn:nth-child(4) .wood-btn__inner { background-position: 64px 4px; }
+  
+  /* Hover- och fokuslägen */
+  .wood-btn:hover,
+  .wood-btn:focus-visible {
+    transform: translateY(calc(var(--px) * -0.5));
+    outline: none;
+  }
+  
+  .wood-btn:hover .wood-btn__inner,
+  .wood-btn:focus-visible .wood-btn__inner {
+    background-color: #d69d69;
+    color: var(--text-hover);
+    box-shadow:
+      inset 0 var(--px) 0 0 #f2c394,
+      inset 0 calc(var(--px) * -2) 0 0 var(--wood-lip),
+      inset 0 calc(var(--px) * -3) 0 0 #c48854;
+  }
+  
+  /* Aktivt tillstånd / Nedtryckt läge: komprimerar den nedre 3D-plankkanten */
+  .wood-btn:active {
+    transform: translateY(var(--px));
+  }
+  
+  .wood-btn:active .wood-btn__inner {
+    padding: 17px 16px 17px;
+    box-shadow:
+      inset 0 var(--px) 0 0 var(--wood-shade),
+      inset 0 calc(var(--px) * -1) 0 0 var(--wood-lip);
+  }
+  
+  /* Spelskärm & volymkontroll */
   #game-screen {
-    padding: 40px;
     text-align: center;
+    line-height: 1.8;
+  }
+  
+  #game-screen h2 {
+    color: var(--text-gold);
+    margin: 20px 0 12px;
+  }
+  
+  #game-screen p {
+    font-size: 12px;
+    color: #c5c7d0;
   }
   
   #volume-control {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    display: none;
     align-items: center;
-    gap: 8px;
-    background: #222;
-    color: white;
-    padding: 8px 14px;
-    border-radius: 8px;
+    justify-content: center;
+    gap: 12px;
+    font-size: 12px;
   }
-  
-  #volume-slider {
-    cursor: pointer;
-  }
-  
