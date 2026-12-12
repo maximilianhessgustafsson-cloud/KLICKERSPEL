@@ -18,6 +18,7 @@
   body {
     min-height: 100vh;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     background-color: #1c1d24;
@@ -25,9 +26,30 @@
     font-family: 'Press Start 2P', monospace;
   }
   
+  /* Titeln */
+  .game-title {
+    color: gold;
+    font-size: 24px;
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 28px;
+    white-space: nowrap;
+  }
+  
+  /* Flyttar titeln till toppen av skärmen efter man har tryckt på PLAY */
+  .game-title.in-game {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 0;
+  }
+  
+
   .game-menu {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 14px;
     width: 310px;
   }
@@ -42,9 +64,8 @@
     cursor: pointer;
     position: relative;
     transition: transform 0.08s steps(2);
-    /* Pixelhörnfaser i två steg */
     /* clip-path används för att skära ut knappens fyra hörn till en trappstegsformad pixelkonst-form */
-    /* Utför beräkningar i CSS (t.ex. subtraherar pixlar från 100 % bredd/höjd) */
+    /* calc utför beräkningar i CSS (t.ex. subtraherar pixlar från 100 % bredd/höjd) */
     clip-path: polygon(
       calc(var(--px) * 2) 0%,
       calc(100% - var(--px) * 2) 0%,
@@ -79,7 +100,7 @@
     font-family: inherit;
     font-size: 16px;
     letter-spacing: 1px;
-    color: yellow;
+    color: gold;
     user-select: none;
   
     /* Ljusreflex på övre fasad kant + 3D-kant på nedre träplanka */
@@ -115,7 +136,7 @@
   .wood-btn:nth-child(3) .wood-btn__inner { background-position: -24px 0px; }
   .wood-btn:nth-child(4) .wood-btn__inner { background-position: 64px 4px; }
   
-  /* Hover- och fokuslägen */
+  /* Hover & Focus states */
   .wood-btn:hover,
   .wood-btn:focus-visible {
     transform: translateY(calc(var(--px) * -0.5));
@@ -132,7 +153,7 @@
       inset 0 calc(var(--px) * -3) 0 0 #c48854;
   }
   
-  /* Aktivt tillstånd / Nedtryckt läge: komprimerar den nedre 3D-plankkanten */
+  /* Active / Pressed state: compresses the bottom 3D plank edge */
   .wood-btn:active {
     transform: translateY(var(--px));
   }
@@ -144,25 +165,62 @@
       inset 0 calc(var(--px) * -1) 0 0 var(--wood-lip);
   }
   
-  /* Spelskärm & volymkontroll */
+  /* Game screen & volume control */
   #game-screen {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+  
+  /* Log counter text above the sprite */
+  .log-counter {
+    font-size: 18px;
+    color: #ffffff;
     text-align: center;
-    line-height: 1.8;
-  }
-  
-  #game-screen h2 {
-    color: var(--text-gold);
-    margin: 20px 0 12px;
-  }
-  
-  #game-screen p {
-    font-size: 12px;
-    color: #c5c7d0;
+    user-select: none;
   }
   
   #volume-control {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
     align-items: center;
     justify-content: center;
     gap: 12px;
     font-size: 12px;
+  }
+  
+  /* Clickable center log button */
+  .log-btn {
+    appearance: none;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.08s steps(2), filter 0.08s steps(2);
+  }
+  
+  .log-btn img {
+    display: block;
+    width: 180px;
+    height: auto;
+    image-rendering: pixelated;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  
+  /* Hover & Focus feedback matching the menu buttons */
+  .log-btn:hover,
+  .log-btn:focus-visible {
+    transform: translateY(calc(var(--px) * -0.5));
+    filter: brightness(1.08);
+    outline: none;
+  }
+  
+  /* Active / Click press feedback */
+  .log-btn:active {
+    transform: translateY(var(--px));
+    filter: brightness(0.95);
   }
